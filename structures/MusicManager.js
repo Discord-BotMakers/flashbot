@@ -626,6 +626,10 @@ class MusicManager extends EventEmitter {
     this.client.log("Audio engine ready (direct YouTube via yt-dlp + FFmpeg)");
   }
 
+  sendRawData() {
+    // No-op: @discordjs/voice receives voice packets directly via guild.voiceAdapterCreator
+  }
+
   getPlayer(guildId) {
     return this.players.get(guildId) || null;
   }

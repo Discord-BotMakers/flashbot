@@ -279,9 +279,9 @@ class DiscordMusicBot extends Client {
 
   async build() {
     if (this.botconfig.ExpressServer) {
-      const port = process.env.PORT || this.botconfig.Port;
-      this.http.listen(port, () =>
-        this.log(`Web Server started on http://localhost:${port}`)
+      const port = Number(process.env.PORT) || this.botconfig.Port;
+      this.http.listen(port, "0.0.0.0", () =>
+        this.log(`Web Server started on http://0.0.0.0:${port}`)
       );
     }
     await this.login(this.botconfig.Token);

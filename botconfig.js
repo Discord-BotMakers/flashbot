@@ -23,7 +23,10 @@ const parseIntEnv = (value, fallback) => {
 
 module.exports = {
   Admins: ["ThatLofiKid#4582", "UserID"],
-  ExpressServer: parseBool(process.env.EXPRESS_SERVER, false),
+  ExpressServer: parseBool(
+    process.env.EXPRESS_SERVER,
+    Boolean(process.env.RENDER || process.env.PORT)
+  ),
   DefaultPrefix: process.env.PREFIX || process.env.Prefix || ".",
   Port: parseIntEnv(process.env.PORT, 3000),
   SupportServer:
