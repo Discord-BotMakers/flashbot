@@ -1,0 +1,13 @@
+let config;
+try {
+  config = require("../../dev-config");
+} catch {
+  config = require("../../botconfig");
+}
+
+const Auth = (req, res, next) => {
+  if (!req.user) return res.redirect(config.CallbackURL);
+  return next();
+};
+
+module.exports = Auth;

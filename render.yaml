@@ -1,0 +1,37 @@
+services:
+  - type: web
+    name: flashmusic-bot
+    runtime: node
+    plan: free
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: EXPRESS_SERVER
+        value: "true"
+      - key: COOKIE_SECRET
+        generateValue: true
+      - key: DISCORD_TOKEN
+        sync: false
+      - key: DISCORD_CLIENT_ID
+        sync: false
+      - key: DISCORD_CLIENT_SECRET
+        sync: false
+      - key: LAVALINK_ID
+        value: Main
+      - key: LAVALINK_HOST
+        sync: false
+      - key: LAVALINK_PORT
+        value: "2333"
+      - key: LAVALINK_PASSWORD
+        sync: false
+      - key: LAVALINK_SECURE
+        value: "false"
+      - key: DEFAULT_SEARCH_PLATFORM
+        value: ytsearch
+      - key: STAY_24_7
+        value: "true"
+      - key: GLOBAL_SLASH_COMMANDS
+        value: "false"

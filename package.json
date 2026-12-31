@@ -1,0 +1,49 @@
+{
+  "name": "discord-musicbot",
+  "version": "5.0.0",
+  "description": "Modernized Discord music bot built with discord.js v14 and Lavalink v4 (lavalink-client), with web dashboard and slash commands.",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "rm-logs": "node -e \"require('fs').rmSync('Logs.log', { force: true })\"",
+    "format": "prettier --write ."
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SudhanPlayz/Discord-MusicBot.git"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "keywords": [
+    "discord",
+    "discord-bot",
+    "discord-musicbot",
+    "music",
+    "discord-music",
+    "lavalink-v4",
+    "discord.js-v14"
+  ],
+  "author": "SudhanPlayz",
+  "license": "SEE LICENSE IN LICENSE",
+  "bugs": {
+    "url": "https://github.com/SudhanPlayz/Discord-MusicBot/issues"
+  },
+  "homepage": "https://github.com/SudhanPlayz/Discord-MusicBot#readme",
+  "dependencies": {
+    "discord-strategy": "^2.5.0",
+    "discord.js": "^14.25.1",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-session": "^1.19.0",
+    "lavalink-client": "^2.11.2",
+    "lodash": "^4.18.1",
+    "lyrics-finder": "^21.7.0",
+    "passport": "^0.7.0",
+    "socket.io": "^4.8.4",
+    "winston": "^3.19.0"
+  },
+  "devDependencies": {
+    "prettier": "^3.5.3"
+  }
+}
