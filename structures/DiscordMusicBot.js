@@ -6,7 +6,7 @@ const {
   GatewayIntentBits,
   Partials,
 } = require("discord.js");
-const { LavalinkManager } = require("lavalink-client");
+const MusicManager = require("./MusicManager");
 const { Server } = require("socket.io");
 const http = require("http");
 const fs = require("fs");
@@ -87,53 +87,19 @@ class DiscordMusicBot extends Client {
     this.io = new Server(this.http);
     require("../api/socket")(this.io);
 
-    // Lavalink v4 Manager
-    this.Manager = new LavalinkManager({
-      nodes: [
-        {
-          id: this.botconfig.Lavalink.id,
-          host: this.botconfig.Lavalink.host,
-          port: this.botconfig.Lavalink.port,
-          authorization: this.botconfig.Lavalink.pass,
-          secure: this.botconfig.Lavalink.secure,
-        },
-      ],
-      sendToShard: (guildId, payload) => {
-        const guild = this.guilds.cache.get(guildId);
-        if (guild) guild.shard.send(payload);
-      },
-      autoSkip: true,
-      client: {
-        id: this.botconfig.ClientID,
-        username: "FlashMusic",
-      },
+    // Direct YouTube Audio Manager (@discordjs/voice + yt-dlp + FFmpeg)
+    this.Manager = new MusicManager(this, {
       playerOptions: {
         onEmptyQueue: {
           destroyAfterMs: this.botconfig["24/7"] ? null : 30_000,
         },
-        defaultSearchPlatform: this.botconfig.Lavalink.searchPlatform || "ytsearch",
       },
     });
 
-    this._bindLavalinkEvents();
+    this._bindPlayerEvents();
   }
 
-  _bindLavalinkEvents() {
-    this.Manager.nodeManager
-      .on("connect", (node) => {
-        this.log(`Lavalink: Node ${node.id} connected`);
-      })
-      .on("disconnect", (node, reason) => {
-        this.log(
-          `Lavalink: Node ${node.id} disconnected (${reason?.reason || "unknown"})`
-        );
-      })
-      .on("error", (node, error) => {
-        this.logger.error(
-          `Lavalink: Node ${node.id} had an error: ${error?.message || error}`
-        );
-      });
-
+  _bindPlayerEvents() {
     this.Manager
       .on("trackStart", async (player, track) => {
         this.SongsPlayed++;

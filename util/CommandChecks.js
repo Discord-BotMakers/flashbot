@@ -20,16 +20,8 @@ function getPlayer(client, target) {
   return client.Manager.getPlayer(guildId) || null;
 }
 
-function ensureNodeConnected(client, target) {
-  const node = client.Manager.nodeManager.nodes.get(client.botconfig.Lavalink.id);
-  const anyConnected =
-    (node && node.connected) ||
-    [...client.Manager.nodeManager.nodes.values()].some((n) => n.connected);
-
-  if (!anyConnected) {
-    client.sendTime(target, "❌ | **Lavalink node is not connected.**");
-    return false;
-  }
+function ensureNodeConnected() {
+  // Direct playback via @discordjs/voice + yt-dlp needs no external audio node
   return true;
 }
 
@@ -83,7 +75,7 @@ function ensurePlayerAndVoice(
 }
 
 /**
- * Safely normalizes pause/resume across lavalink-client method shapes.
+ * Safely normalizes pause/resume across player method shapes.
  */
 async function setPaused(player, shouldPause) {
   if (shouldPause) {

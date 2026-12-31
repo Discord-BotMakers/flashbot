@@ -1,5 +1,5 @@
 /**
- * Helpers for reading metadata safely from Lavalink v4 / lavalink-client track objects.
+ * Helpers for reading metadata safely from GuildPlayer track objects.
  */
 
 function getTrackInfo(track) {

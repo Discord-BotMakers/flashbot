@@ -1,7 +1,7 @@
 {
   "name": "discord-musicbot",
   "version": "5.0.0",
-  "description": "Modernized Discord music bot built with discord.js v14 and Lavalink v4 (lavalink-client), with web dashboard and slash commands.",
+  "description": "Modernized Discord music bot built with discord.js v14, @discordjs/voice, and YouTube (yt-dlp + FFmpeg) — no Lavalink required.",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",
@@ -21,7 +21,7 @@
     "discord-musicbot",
     "music",
     "discord-music",
-    "lavalink-v4",
+    "youtube",
     "discord.js-v14"
   ],
   "author": "SudhanPlayz",
@@ -31,17 +31,22 @@
   },
   "homepage": "https://github.com/SudhanPlayz/Discord-MusicBot#readme",
   "dependencies": {
+    "@discordjs/voice": "^0.19.0",
+    "@snazzah/davey": "^0.2.1",
     "discord-strategy": "^2.5.0",
     "discord.js": "^14.25.1",
     "dotenv": "^16.4.7",
     "express": "^4.21.2",
     "express-session": "^1.19.0",
-    "lavalink-client": "^2.11.2",
+    "ffmpeg-static": "^5.3.0",
+    "libsodium-wrappers": "^0.9.0",
     "lodash": "^4.18.1",
     "lyrics-finder": "^21.7.0",
+    "opusscript": "^0.1.1",
     "passport": "^0.7.0",
     "socket.io": "^4.8.4",
-    "winston": "^3.19.0"
+    "winston": "^3.19.0",
+    "youtube-dl-exec": "^3.1.20"
   },
   "devDependencies": {
     "prettier": "^3.5.3"

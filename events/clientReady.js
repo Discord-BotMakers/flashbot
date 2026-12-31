@@ -29,12 +29,9 @@ module.exports = async (client) => {
   });
 
   try {
-    await client.Manager.init({
-      id: client.user.id,
-      username: client.user.username,
-    });
+    await client.Manager.init();
   } catch (err) {
-    client.logger.error(`Failed to initialize Lavalink manager: ${err.message}`);
+    client.logger.error(`Failed to initialize audio manager: ${err.message}`);
   }
 
   client.log("Successfully Logged in as " + client.user.tag);
